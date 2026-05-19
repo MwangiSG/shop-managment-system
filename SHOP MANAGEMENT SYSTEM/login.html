@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ShopPro</title>
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-store logo-icon"></i>
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account</p>
+            </div>
+            <!-- IMPORTANT: autocomplete="off" on form -->
+            <form id="loginForm" autocomplete="off" novalidate>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <!-- autocomplete="off" on each input -->
+                    <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="password-wrapper">
+                        <!-- autocomplete="new-password" prevents browser from saving -->
+                        <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="new-password" required>
+                        <i class="fas fa-eye toggle-password" data-target="loginPassword"></i>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="register.html">Register here</a></p>
+                <div class="demo-accounts">
+                    <p class="demo-info"><b>Demo accounts</b></p>
+                    <table class="demo-table">
+                        <tr><td>Athambo</td><td>Atambo@shop.com</td><td>Athambo123</td></tr>
+                       
+                    </table>
+                </div>
+                <button type="button" class="nav-dark-toggle" onclick="toggleDarkMode()" style="margin-top:12px;">
+                    <i id="darkModeIcon" class="fas fa-moon"></i> Dark Mode
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Management - ShopPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-store"></i>
+                <span>ShopPro</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="stock.html" class="nav-item active">
+                    <i class="fas fa-boxes"></i> Stock Management
+                </a>
+                <a href="attendance.html" class="nav-item">
+                    <i class="fas fa-user-clock"></i> Attendance
+                </a>
+                <a href="users.html" class="nav-item">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </a>
+                <a href="logs.html" class="nav-item"><i class="fas fa-history"></i> Activity Log</a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+            <div class="sidebar-dark-toggle" onclick="toggleDarkMode()" role="button" tabindex="0">
+                <i id="darkModeIcon" class="fas fa-moon"></i>
+                <span>Dark Mode</span>
+            </div>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2>Stock Management</h2>
+                <div class="header-actions">
+                    <button class="btn-sale" onclick="openSellModal()">
+                        <i class="fas fa-shopping-cart"></i> Record Sale
+                    </button>
+                    <button id="manageCategoriesBtn" class="btn-primary" onclick="openCategoryModal()" style="display:none; margin-left:8px; padding:8px 12px; font-size:14px;">
+                        <i class="fas fa-tags"></i> Manage Categories
+                    </button>
+                    <button type="button" class="btn-primary" onclick="openProductModal()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                    <button type="button" class="btn-primary" onclick="openCSVImport()">
+                        <i class="fas fa-file-csv"></i> Import CSV
+                    </button>
+                    <input type="file" id="csvFileInput" accept=".csv" style="display:none" onchange="handleCSVImport(event)">
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Stock Stats -->
+                <div class="stock-quick-stats">
+                    <div class="quick-stat">
+                        <span>Total Products: <strong id="totalProductsCount">0</strong></span>
+                    </div>
+                    <div class="quick-stat">
+                        <span>Total Value: <strong id="totalStockValue">$0</strong></span>
+                    </div>
+                    <div class="quick-stat warning">
+                        <span>Low Stock: <strong id="lowStockCount">0</strong></span>
+                    </div>
+                    <div class="quick-stat danger">
+                        <span>Out of Stock: <strong id="outOfStockCount">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <input type="text" id="searchProduct" placeholder="Search by name, category or ID..." class="search-input">
+                    <select id="filterCategory" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Bakery">Bakery</option>
+                        <option value="Snacks">Snacks</option>
+                    </select>
+                    <select id="filterStock" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                        <option value="available">In Stock</option>
+                    </select>
+                </div>
+
+                <!-- Products Table -->
+                <div class="card">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Unit Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable"></tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5" style="text-align:right;font-weight:bold;padding:12px 8px;">Sum of Total:</td>
+                                <td id="productsTotalSum" style="font-weight:bold;padding:12px 8px;">$0.00</td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Categories Modal -->
+                <div id="categoryModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Manage Categories</h3>
+                            <button class="close-btn" onclick="closeCategoryModal()">&times;</button>
+                        </div>
+                        <div style="padding:15px;">
+                            <div style="display:flex;gap:8px;margin-bottom:12px;">
+                                <input type="text" id="newCategory" placeholder="New category name" style="flex:1;padding:8px;">
+                                <button onclick="addCategoryFromInput()" style="padding:8px 12px;">Add</button>
+                            </div>
+                            <ul id="categoryList" style="list-style:none;padding:0;margin:0;max-height:240px;overflow:auto;"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales History -->
+                <div class="card" style="margin-top: 25px;">
+                    <div class="card-header-with-action">
+                        <h3>Recent Sales History</h3>
+                        <div class="filter-row">
+                            <button id="clearSalesHistoryBtn" onclick="clearSalesHistory()" class="btn-primary" style="display:none;">
+                                <i class="fas fa-trash-alt"></i> Clear Sales History
+                            </button>
+                        </div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                                <th>Sold By</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesHistory"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Product</h3>
+                <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="productName" placeholder="Enter product name" required>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Bakery">Bakery</option>
+                        <option value="Snacks">Snacks</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price ($) *</label>
+                        <input type="number" id="productPrice" step="0.01" min="0" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Initial Quantity *</label>
+                        <input type="number" id="productQuantity" min="0" placeholder="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Low Stock Alert Level</label>
+                    <input type="number" id="lowStockAlert" min="1" value="10" placeholder="10">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescription" rows="2" placeholder="Product description (optional)"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sell Product Modal -->
+    <div id="sellModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Record Sale</h3>
+                <button class="close-btn" onclick="closeSellModal()">&times;</button>
+            </div>
+            <form id="sellForm">
+                <div class="form-group">
+                    <label>Select Product *</label>
+                    <select id="sellProduct" required>
+                        <option value="">Choose a product</option>
+                    </select>
+                </div>
+                <div id="productInfo" class="product-info-box" style="display: none;">
+                    <p><strong>Current Stock:</strong> <span id="currentStock">0</span></p>
+                    <p><strong>Price per unit:</strong> <span id="unitPrice">$0.00</span></p>
+                </div>
+                <div class="form-group">
+                    <label>Quantity to Sell *</label>
+                    <input type="number" id="sellQuantity" min="1" placeholder="Enter quantity" required>
+                </div>
+                <div class="form-group">
+                    <label>Customer Name (Optional)</label>
+                    <input type="text" id="customerName" placeholder="Customer name">
+                </div>
+                <div id="saleSummary" style="display: none; background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <p><strong>Total Amount:</strong> <span id="totalAmount" style="font-size: 20px; color: #28a745;">$0.00</span></p>
+                </div>
+                <button type="submit" class="btn-submit">Complete Sale</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

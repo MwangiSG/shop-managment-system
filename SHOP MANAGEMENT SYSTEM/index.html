@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopPro - Shop Management System</title>
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <span>ShopPro</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#features">About</a>
+                <a href="login.html">Contact</a>
+                <button type="button" class="nav-dark-toggle" onclick="toggleDarkMode()" title="Toggle dark mode">
+                    <i id="darkModeIcon" class="fas fa-moon"></i>
+                </button>
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="register.html" class="btn-register">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Smart Shop Management System</h1>
+            <p>Manage inventory, track employees, and grow your business with our all-in-one solution</p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn-primary">Start Free Trial</a>
+                <a href="login.html" class="btn-secondary">Sign In</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Powerful Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-boxes"></i>
+                <h3>Stock Management</h3>
+                <p>Track inventory in real-time with automatic low-stock alerts</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-user-clock"></i>
+                <h3>Attendance Tracking</h3>
+                <p>Employee check-in/check-out with automatic time recording</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Reports & Analytics</h3>
+                <p>Detailed insights with visual charts and reports</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure System</h3>
+                <p>Role-based access with secure authentication</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; samtoshdell designs. All rights reserved.</p>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

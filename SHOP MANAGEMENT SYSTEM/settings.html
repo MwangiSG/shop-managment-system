@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - ShopPro</title>
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-store"></i>
+                <span>ShopPro</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="stock.html" class="nav-item"><i class="fas fa-boxes"></i> Stock Management</a>
+                <a href="attendance.html" class="nav-item"><i class="fas fa-user-clock"></i> Attendance</a>
+                <a href="users.html" class="nav-item"><i class="fas fa-users"></i> Users</a>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="logs.html" class="nav-item"><i class="fas fa-history"></i> Activity Log</a>
+                <a href="settings.html" class="nav-item active"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="sidebar-dark-toggle" onclick="toggleDarkMode()" role="button" tabindex="0">
+                <i id="darkModeIcon" class="fas fa-moon"></i>
+                <span>Dark Mode</span>
+            </div>
+            <div class="sidebar-footer">
+                <button type="button" onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <button type="button" class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2>Settings</h2>
+            </header>
+
+            <div class="content-area">
+                <div id="shopSettingsCard" class="card">
+                    <h3>Shop Settings <span style="font-size:0.75em;color:#888;">(Admin)</span></h3>
+                    <form id="shopSettingsForm">
+                        <div class="form-group">
+                            <label for="shopName">Shop Name</label>
+                            <input type="text" id="shopName" placeholder="Your shop name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shopCurrency">Currency Symbol</label>
+                            <input type="text" id="shopCurrency" placeholder="$" maxlength="3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lowStockEmail">Low Stock Alert Email</label>
+                            <input type="email" id="lowStockEmail" placeholder="alerts@yourshop.com">
+                        </div>
+                        <button type="submit" class="btn-submit">Save Shop Settings</button>
+                    </form>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Your Access</h3>
+                    <div id="myAccessList"></div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Profile</h3>
+                    <div id="profileInfo"></div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Change Password</h3>
+                    <form id="changePasswordForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Update Password</button>
+                    </form>
+                </div>
+
+                <div id="permissionsPanel" class="card" style="display:none; margin-top: 20px;">
+                    <h3><i class="fas fa-user-shield"></i> User Permissions</h3>
+                    <div id="permissionsList" class="table-container"></div>
+                </div>
+
+                <div id="adminToolsPanel" class="card" style="display:none; margin-top: 20px;">
+                    <h3><i class="fas fa-tools"></i> System Tools</h3>
+                    <p style="color:#666;margin-bottom:16px;">Admin actions — settings and theme are kept when resetting.</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                        <button type="button" class="btn-primary" onclick="lowStockEmailAlert()">
+                            <i class="fas fa-envelope"></i> Send Low Stock Alert
+                        </button>
+                        <button type="button" class="btn btn-warning" onclick="exportProductsCSV()">
+                            <i class="fas fa-download"></i> Export Products
+                        </button>
+                        <button type="button" class="btn btn-warning" onclick="exportSalesCSV()">
+                            <i class="fas fa-download"></i> Export Sales
+                        </button>
+                        <button type="button" class="btn-danger" onclick="reinitializeSystem()">
+                            <i class="fas fa-redo"></i> Reset to Default Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
